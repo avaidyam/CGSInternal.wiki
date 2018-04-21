@@ -317,4 +317,44 @@ CGSReleaseWindowList(cid, (CGSWindowIDList)wids, count
  */
                      extern OSStatus        CGSFindWindowAndOwner(const CGSConnection cid, int unknown1, int unknown2, int unknown3, CGPoint *loc, uint32_t *unknown4, CGSWindow *window_id, CGSConnection *connection_id);
 
+		struct CPSProcessSerNum
+		{
+			UInt32				lo;
+			UInt32				hi;
+		};
+
+		typedef UInt32	CPSAppFlavour;
+		typedef UInt32	CPSProcAttributes;
+
+		struct CPSProcessInfoRec
+		{
+			CPSProcessSerNum	Parent;
+			UInt64				LaunchDate;
+			CPSAppFlavour		Flavour;
+			CPSProcAttributes	Attributes;
+			UInt32				ExecFileType;
+			UInt32				ExecFileCreator;
+			UInt32				UnixPID;
+		};
+
+		typedef enum _CGSWindowOrderingMode {
+			kCGSOrderAbove                =  1, // Window is ordered above target.
+			kCGSOrderBelow                = -1, // Window is ordered below target.
+			kCGSOrderOut                  =  0  // Window is removed from the on-screen window list.
+		} CGSWindowOrderingMode;
+
+		extern CGSConnection CGSMainConnectionID();
+		extern int CGSFindWindowAndOwner( CGSConnection conID, int a, int b, int c, CGPoint* thapoint, CPSProcessSerNum* p1, CPSProcessSerNum* p2, CPSProcessSerNum* p3 );
+		extern OSErr CPSGetWindowOwner( CGSWindow windowNumber, CPSProcessSerNum* psn );
+		extern OSErr CPSGetProcessInfo( CPSProcessSerNum* psn, CPSProcessInfoRec* info, char* path, int maxPathLen, int* len, char* name, int maxNameLen);
+		
+		extern OSStatus CGSGetWindowLevel( const CGSConnection cid, CGSWindow wid, int* level );
+		//extern OSStatus CGSSetWindowAlpha( const CGSConnection cid, const CGSWindow wid, float alpha );
+		
+		extern OSStatus CGSOrderWindow( const CGSConnection cid, const CGSWindow wid, CGSWindowOrderingMode place, CGSWindow relativeToWindowID ); 
+		
+		//extern OSStatus CGSGetScreenRectForWindow( const CGSConnection cid, const CGSWindow wid, CGRect* rect );
+		
+		//extern OSStatus __CGSSetWindowRegion( const CGSConnection cid, CGSWindow wid, CGRect region );
+
 ```
